@@ -67,8 +67,7 @@ test.describe("Admin dashboard", () => {
     expect(tracked.statusHistory.at(-1)).toMatchObject({ status: "Out for Delivery", location: "Pune Hub", note: "With rider" });
   });
 
-  test("can move a shipment back to Booked from the dropdown @known-bug", async ({ page, adminApi, adminPage }) => {
-    test.fail(true, "BUG-01 (UI impact): the dropdown offers 'Booked' but the API rejects it, so the admin sees 'Failed to update status'");
+  test("can move a shipment back to Booked from the dropdown", async ({ page, adminApi, adminPage }) => {
     const { trackingNumber } = await adminApi.seedShipment();
     await adminApi.updateStatus(trackingNumber, { status: "In Transit" });
     await adminPage.goto();

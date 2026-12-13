@@ -20,6 +20,13 @@ test.describe("Employee dashboard", () => {
     }
   });
 
+  test("offers only statuses the API accepts", async ({ page, adminApi }) => {
+    const { trackingNumber } = await adminApi.seedShipment();
+    await page.goto("/employee");
+    const options = page.getByRole("row").filter({ hasText: trackingNumber }).getByRole("combobox").locator("option:not([disabled])");
+    await expect(options).toHaveText(["Booked", "Picked Up", "In Transit", "Out for Delivery", "Delivered", "Cancelled"]);
+  });
+
   test("is redirected away from the admin dashboard", async ({ page, nav }) => {
     await page.goto("/admin");
     await expect(page).toHaveURL("/");

@@ -2,7 +2,7 @@
 
 Playwright suite for GoBetween Tracker. It covers the REST API, security controls and the React UI, and it runs against the real Express server and the real React client. Only the database is swapped: each test run gets a fresh in-memory MongoDB.
 
-**114 tests, about 20 seconds locally.** They run on every push and pull request in [GitHub Actions](../.github/workflows/e2e.yml).
+**116 tests, about 20 seconds locally.** They run on every push and pull request in [GitHub Actions](../.github/workflows/e2e.yml).
 
 ## Run it
 
@@ -14,7 +14,6 @@ npx playwright install chromium
 npm test                    # everything
 npm run test:api            # API, auth and security only (no browser)
 npm run test:ui             # browser tests, desktop + mobile
-npm run test:known-bugs     # only the tests that document open bugs
 npm run report              # open the HTML report
 ```
 
@@ -43,7 +42,7 @@ No `.env`, database or accounts are needed. Playwright starts the servers itself
 
 ## Bugs found
 
-Each bug has a test tagged `@known-bug` that uses `test.fail()`. The test passes while the bug exists. Once someone fixes the bug, the test starts failing, which is the reminder to remove the `test.fail()` line so the test becomes a normal regression guard.
+All 8 bugs below are **fixed**, and each issue was closed by the fix PR. The tests that first caught them (tagged `@known-bug` and wrapped in `test.fail()` until then) now run as ordinary regression tests. The fix for BUG-01 also removed an invalid `Pending` option from the employee dashboard's status dropdown, which a new test now covers.
 
 | ID     | Severity | Area     | Bug                                                                                                                                       | Test |
 | ------ | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---- |

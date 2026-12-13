@@ -8,7 +8,7 @@ A full-stack app for tracking shipments end to end, booking, status updates, and
 
 Create a shipment with sender and receiver details, package weight and dimensions, number of packages, and transport mode (air, road, or sea). Every shipment gets a unique tracking number, prefixed by mode, so you can tell at a glance how something's moving.
 
-Status updates (Pending, Picked Up, In Transit, Out for Delivery, Delivered) build a timeline that customers can check without logging in.
+Status updates (Booked, Picked Up, In Transit, Out for Delivery, Delivered) build a timeline that customers can check without logging in.
 
 There are three roles. Admins manage everything, including employees and customer records. Employees can create and update shipments but can't see customer data. Customers can sign up to track their own shipments in one place.
 
@@ -36,7 +36,7 @@ The public tracking page only shows city-level location and status, never full a
 
 ## Testing
 
-114 automated Playwright tests cover the API, the security controls (lockout, rate limiting, role checks, token tampering), and the React UI on desktop and mobile, including axe accessibility scans. They run against the real server and client with an in-memory MongoDB, on every push in GitHub Actions. The suite found 8 bugs, each documented with a failing-by-design test. See [e2e/README.md](e2e/README.md) for the test strategy and the bug list.
+116 automated Playwright tests cover the API, the security controls (lockout, rate limiting, role checks, token tampering), and the React UI on desktop and mobile, including axe accessibility scans. They run against the real server and client with an in-memory MongoDB, on every push in GitHub Actions. The suite found 8 bugs, which are now fixed and covered by regression tests. See [e2e/README.md](e2e/README.md) for the test strategy and the bug list.
 
 ```bash
 cd e2e && npm ci && npx playwright install chromium && npm test
