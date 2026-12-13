@@ -1,0 +1,22 @@
+{
+  "name": "gobetween-e2e",
+  "version": "1.0.0",
+  "description": "Playwright API, security and browser tests for GoBetween Tracker",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api --project=auth --project=security",
+    "test:ui": "playwright test --project=chromium --project=mobile",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:known-bugs": "playwright test --grep @known-bug",
+    "report": "playwright show-report"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "mongodb-memory-server": "^12.0.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

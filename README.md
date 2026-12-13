@@ -1,5 +1,7 @@
 # Shipment Tracking System
 
+[![E2E tests](https://github.com/Harshupadhyay-10/Shipment_tracking_System/actions/workflows/e2e.yml/badge.svg)](https://github.com/Harshupadhyay-10/Shipment_tracking_System/actions/workflows/e2e.yml)
+
 A full-stack app for tracking shipments end to end, booking, status updates, and customer notifications, with separate access levels for admins, employees, and customers.
 
 ## What it does
@@ -31,6 +33,14 @@ React (Vite) on the frontend, Express and MongoDB on the backend, JWT for auth, 
 No admin password is hardcoded anywhere. The setup endpoint that creates the first admin account locks itself permanently after one use, so it can't be run again even if someone finds the URL.
 
 The public tracking page only shows city-level location and status, never full addresses or phone numbers. Passwords are hashed with bcrypt, and every protected route checks the JWT's role claim server-side, not just in the frontend.
+
+## Testing
+
+114 automated Playwright tests cover the API, the security controls (lockout, rate limiting, role checks, token tampering), and the React UI on desktop and mobile, including axe accessibility scans. They run against the real server and client with an in-memory MongoDB, on every push in GitHub Actions. The suite found 8 bugs, each documented with a failing-by-design test. See [e2e/README.md](e2e/README.md) for the test strategy and the bug list.
+
+```bash
+cd e2e && npm ci && npx playwright install chromium && npm test
+```
 
 ## Status
 
