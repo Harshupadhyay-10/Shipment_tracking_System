@@ -29,8 +29,7 @@ test.describe("one-time admin setup", () => {
     await expectStatus(res, 403);
   });
 
-  test("validates a missing password with 400, not 500 @known-bug", async ({ anonApi }) => {
-    test.fail(true, "BUG-03: setupAdmin reads password.length before checking the field exists, so it crashes with 500");
+  test("validates a missing password with 400, not 500", async ({ anonApi }) => {
     const { password: _omit, ...noPassword } = admin();
     await expectStatus(await anonApi.setupAdmin({ ...noPassword, setupSecret: SETUP_SECRET }), 400);
   });

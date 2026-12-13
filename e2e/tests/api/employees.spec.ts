@@ -38,7 +38,6 @@ test("cannot delete a customer through the employee endpoint", async ({ adminApi
   await expectStatus(await adminApi.deleteEmployee(customer.id), 404);
 });
 
-test("returns 404, not 500, for a malformed employee id @known-bug", async ({ adminApi }) => {
-  test.fail(true, "BUG-05: a non-ObjectId id throws a Mongoose CastError, which surfaces as 500");
+test("returns 404, not 500, for a malformed employee id", async ({ adminApi }) => {
   await expectStatus(await adminApi.deleteEmployee("not-an-id"), 404);
 });

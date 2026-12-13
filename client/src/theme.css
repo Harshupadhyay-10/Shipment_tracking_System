@@ -34,6 +34,13 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Links inside muted helper text need their own contrast and a non-colour cue (WCAG 1.4.1, 1.4.3). */
+.text-muted a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .page-container {
   max-width: 1400px;
   margin: 0 auto;

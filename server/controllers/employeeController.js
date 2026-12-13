@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const User = require("../models/User");
 
 const createEmployee = async (req, res) => {
@@ -44,6 +45,10 @@ const getAllEmployees = async (req, res) => {
 
 const deleteEmployee = async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: "Employee not found" });
+    }
+
     const employee = await User.findOne({ _id: req.params.id, role: "employee" });
     if (!employee) {
       return res.status(404).json({ message: "Employee not found" });

@@ -2,6 +2,10 @@ const Shipment = require("../models/Shipment");
 const generateTrackingNumber = require("../utils/generateTrackingNumber");
 const sendEmail = require("../utils/sendEmail");
 
+// Single source of truth for allowed values: the Mongoose schema enums.
+const VALID_STATUSES = Shipment.schema.path("currentStatus").enumValues;
+const VALID_MODES = Shipment.schema.path("mode").enumValues;
+
 // @desc   Create a new shipment (admin)
 // @route  POST /api/shipments
 const createShipment = async (req, res) => {
@@ -14,6 +18,10 @@ const createShipment = async (req, res) => {
 
     if (!mode || !clientName || !consignee) {
       return res.status(400).json({ message: "Mode, client name, and consignee are required" });
+    }
+
+    if (!VALID_MODES.includes(mode)) {
+      return res.status(400).json({ message: `Mode must be one of: ${VALID_MODES.join(", ")}` });
     }
 
     const createdBy = {
@@ -91,8 +99,7 @@ const updateShipmentStatus = async (req, res) => {
     const { trackingNumber } = req.params;
     const { status, location, note } = req.body;
 
-    const validStatuses = ["Pending", "Picked Up", "In Transit", "Out for Delivery", "Delivered", "Cancelled"];
-    if (!validStatuses.includes(status)) {
+    if (!VALID_STATUSES.includes(status)) {
       return res.status(400).json({ message: "Invalid status value" });
     }
 
@@ -136,6 +143,10 @@ const updateShipmentDetails = async (req, res) => {
   try {
     const { trackingNumber } = req.params;
     const { sender, receiver, mode, clientName, consignee, packageDetails } = req.body;
+
+    if (mode && !VALID_MODES.includes(mode)) {
+      return res.status(400).json({ message: `Mode must be one of: ${VALID_MODES.join(", ")}` });
+    }
 
     const shipment = await Shipment.findOne({ trackingNumber });
     if (!shipment) {

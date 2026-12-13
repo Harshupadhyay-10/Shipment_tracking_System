@@ -88,8 +88,7 @@ test.describe("Public shipment tracking", () => {
     await expect(trackPage.trackButton).toBeEnabled();
   });
 
-  test("shows the transport mode once @known-bug", async ({ adminApi, trackPage }) => {
-    test.fail(true, "BUG-06: TrackShipment.jsx renders the 'Mode:' line twice");
+  test("shows the transport mode once", async ({ adminApi, trackPage }) => {
     const { trackingNumber } = await adminApi.seedShipment({ mode: "Sea" });
     await trackPage.goto(trackingNumber);
     await expect(trackPage.result.getByText("Mode:")).toHaveCount(1);
@@ -98,17 +97,14 @@ test.describe("Public shipment tracking", () => {
 });
 
 test.describe("Accessibility (axe, WCAG 2.1 A/AA)", () => {
-  const linkContrastBug =
-    "BUG-07: the 'Sign up' / 'Login' link inside the muted helper text fails color-contrast and link-in-text-block (WCAG 1.4.1, 1.4.3)";
-  const pages: { name: string; path: (tn: string) => string; ready: string; knownBug?: string }[] = [
+  const pages: { name: string; path: (tn: string) => string; ready: string }[] = [
     { name: "tracking result", path: (tn) => `/track/${tn}`, ready: ".status-badge" },
-    { name: "login", path: () => "/login", ready: "form", knownBug: linkContrastBug },
-    { name: "signup", path: () => "/signup", ready: "form", knownBug: linkContrastBug },
+    { name: "login", path: () => "/login", ready: "form" },
+    { name: "signup", path: () => "/signup", ready: "form" },
   ];
 
-  for (const { name, path, ready, knownBug } of pages) {
-    test(`the ${name} page has no serious or critical violations @a11y${knownBug ? " @known-bug" : ""}`, async ({ page, adminApi }, testInfo) => {
-      test.fail(!!knownBug, knownBug);
+  for (const { name, path, ready } of pages) {
+    test(`the ${name} page has no serious or critical violations @a11y`, async ({ page, adminApi }, testInfo) => {
       const { trackingNumber } = await adminApi.seedShipment();
       await page.goto(path(trackingNumber));
       await expect(page.locator(ready)).toBeVisible();

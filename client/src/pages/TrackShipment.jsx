@@ -68,7 +68,6 @@ function TrackShipment() {
         <div className="card">
           <h2>Tracking Number: {shipment.trackingNumber}</h2>
           <p><strong>Mode:</strong> {shipment.mode}</p>
-          <p><strong>Mode:</strong> {shipment.mode}</p>
           <p>
             <strong>Weight:</strong> {shipment.packageDetails?.weight || "N/A"} {shipment.packageDetails?.weightUnit || ""}
             &nbsp;|&nbsp;

@@ -108,6 +108,10 @@ const setupAdmin = async (req, res) => {
       return res.status(403).json({ message: "Invalid setup secret" });
     }
 
+    if (!name || !email || !password || !phone || !address) {
+      return res.status(400).json({ message: "Name, email, password, phone and address are required" });
+    }
+
     if (password.length < 8) {
       return res.status(400).json({ message: "Password must be at least 8 characters" });
     }
@@ -115,10 +119,6 @@ const setupAdmin = async (req, res) => {
     const existingAdmin = await User.findOne({ role: "admin" });
     if (existingAdmin) {
       return res.status(403).json({ message: "An admin account already exists, setup is locked" });
-    }
-
-    if (!name || !email || !password || !phone || !address) {
-      return res.status(400).json({ message: "Name, email, password, phone and address are required" });
     }
 
     const user = await User.create({

@@ -19,7 +19,8 @@ function Login() {
     try {
       const res = await api.post("/auth/login", { email, password });
       login(res.data);
-      navigate(res.data.role === "admin" ? "/admin" : "/");
+      const homeByRole = { admin: "/admin", employee: "/employee" };
+      navigate(homeByRole[res.data.role] || "/");
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
     } finally {

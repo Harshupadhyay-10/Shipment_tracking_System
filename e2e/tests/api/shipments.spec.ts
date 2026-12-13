@@ -32,8 +32,7 @@ test.describe("POST /shipments", () => {
     });
   }
 
-  test("rejects an unknown transport mode with 400 @known-bug", async ({ adminApi }) => {
-    test.fail(true, "BUG-04: an unknown mode passes validation, then Mongoose rejects it and the API returns 500");
+  test("rejects an unknown transport mode with 400", async ({ adminApi }) => {
     await expectStatus(await adminApi.createShipment(makeShipment({ mode: "Rail" })), 400);
   });
 });
@@ -104,15 +103,13 @@ test.describe("PATCH /shipments/:trackingNumber/status", () => {
     await expectStatus(await adminApi.updateStatus("GBIR22222222", { status: "In Transit" }), 404);
   });
 
-  test("accepts Booked, which the admin dashboard offers @known-bug", async ({ adminApi }) => {
-    test.fail(true, "BUG-01: the controller's status allow-list still says 'Pending', so 'Booked' is rejected with 400");
+  test("accepts Booked, which the admin dashboard offers", async ({ adminApi }) => {
     const { trackingNumber } = await adminApi.seedShipment();
     await adminApi.updateStatus(trackingNumber, { status: "In Transit" });
     await expectStatus(await adminApi.updateStatus(trackingNumber, { status: "Booked" }), 200);
   });
 
-  test("rejects the retired 'Pending' status with 400, not 500 @known-bug", async ({ adminApi }) => {
-    test.fail(true, "BUG-02: 'Pending' passes the allow-list but fails the Mongoose enum, so the API answers 500");
+  test("rejects the retired 'Pending' status with 400, not 500", async ({ adminApi }) => {
     const { trackingNumber } = await adminApi.seedShipment();
     await expectStatus(await adminApi.updateStatus(trackingNumber, { status: "Pending" }), 400);
   });
@@ -133,5 +130,10 @@ test.describe("PATCH /shipments/:trackingNumber (details)", () => {
 
   test("returns 404 for an unknown tracking number", async ({ adminApi }) => {
     await expectStatus(await adminApi.updateDetails("GBIR22222222", { consignee: "x" }), 404);
+  });
+
+  test("rejects an unknown transport mode with 400", async ({ adminApi }) => {
+    const { trackingNumber } = await adminApi.seedShipment();
+    await expectStatus(await adminApi.updateDetails(trackingNumber, { mode: "Rail" }), 400);
   });
 });

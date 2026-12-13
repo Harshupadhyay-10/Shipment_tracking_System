@@ -67,8 +67,7 @@ test.describe("Login and logout", () => {
     await expect(nav.link("Login")).toBeVisible();
   });
 
-  test("an employee is taken to the employee dashboard after login @known-bug", async ({ page, roles, loginPage }) => {
-    test.fail(true, "BUG-08: Login.jsx only special-cases admin; employees land on the public tracking page");
+  test("an employee is taken to the employee dashboard after login", async ({ page, roles, loginPage }) => {
     await loginPage.goto();
     await loginPage.login(roles.employee.email, roles.employee.password);
     await expect(page).toHaveURL("/employee");
